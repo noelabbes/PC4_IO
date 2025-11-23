@@ -163,6 +163,29 @@ def run():
 
     df_tr = pd.DataFrame(truck_sched).sort_values(["truck", "depart"])
 
+    # ==========================================
+    # CÁLCULO EXACTO DEL TIEMPO DE RETRASO TOTAL
+    # ==========================================
+    total_tardiness_min = 0
+    tardiness_count = 0
+    
+    print("\n--- DETALLE DE TARDANZA (Retrasos aceptados) ---")
+    for b_idx, var in T_tard.items():
+        val = var.varValue
+        if val and val > 0.1: # Filtramos ruido numérico menor a 0.1 min
+            site_id = batches[b_idx]["site_id"]
+            print(f"  - Lote {b_idx} (Sitio {site_id}): +{val:.2f} min")
+            total_tardiness_min += val
+            tardiness_count += 1
+            
+    total_tardiness_hours = total_tardiness_min / 60.0
+    
+    print(f"------------------------------------------------")
+    print(f"TOTAL TARDANZA ACUMULADA: {total_tardiness_min:.2f} minutos")
+    print(f"TOTAL EN HORAS: {total_tardiness_hours:.2f} horas")
+    print(f"CANTIDAD DE VIAJES CON RETRASO: {tardiness_count}")
+    print(f"------------------------------------------------")
+
     # ============================================================
     # D) Verificación 1: Overlap en unidades
     # ============================================================
