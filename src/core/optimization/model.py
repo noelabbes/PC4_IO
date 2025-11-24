@@ -123,7 +123,7 @@ def run():
         arrival_finish = depart_truck + travel + unload
         prob += arrival_finish - finish_prod <= setting_time_limit + Slacks_Setting[b], f"Eq8_ShelfLife_b{b}"
 
-        # Tardanza Def
+        # Tardanza Definición
         tw_end = get_minutes(sites_map.get(site_id, {}).get("tw_end_h"))
         prob += T_tard[b] >= (depart_truck + travel + unload) - tw_end, f"Def_Tard_b{b}"
         
